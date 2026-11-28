@@ -61,7 +61,7 @@ export default {
                 },
                 {
                     name: '� **Contact & Support**',
-                    value: '💬 **Support Server**: [Join Discord](https://discord.gg/5nWZ8BJae4)\n🔍 **Source Code**: [View on GitHub](https://github.com/Guardians-Stuff/Guardian)\n📧 **Data Requests**: Contact server admins\n📢 **Policy Updates**: Announced in support server',
+                    value: '💬 **Support Server**: [Join Discord](https://discord.gg/U6SR8RVBF)\n🔍 **Source Code**: [View on GitHub](https://github.com/Guardians-Stuff/Guardian)\n📧 **Data Requests**: Contact server admins\n📢 **Policy Updates**: Announced in support server',
                     inline: false,
                 },
                 {
@@ -80,7 +80,7 @@ export default {
             new ButtonBuilder()
                 .setLabel('🎮 Join Support Server')
                 .setStyle(ButtonStyle.Link)
-                .setURL('https://discord.gg/5nWZ8BJae4')
+                .setURL('https://discord.gg/U6SR8RVBF')
                 .setEmoji('🎮'),
             new ButtonBuilder()
                 .setLabel('📚 View Source Code')

@@ -13,7 +13,7 @@ export default {
             .setColor(0x5865f2)
             .setTitle('Support')
             .setDescription(
-                '[Join our support server](https://discord.gg/5nWZ8BJae4) for help and assistance!'
+                '[Join our support server](https://discord.gg/U6SR8RVBF) for help and assistance!'
             );
 
         return { embeds: [embed] };

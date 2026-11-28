@@ -51,7 +51,7 @@ export default {
                 },
                 {
                     name: '🔗 **Links**',
-                    value: `[**Github**](https://github.com/Guardians-Stuff/Guardian) | [**Invite**](https://discord.com/oauth2/authorize?client_id=1130480504097996832&scope=bot)`,
+                    value: `[**Github**](https://github.com/Guardians-Stuff/Guardian) | [**Invite**](https://discord.com/oauth2/authorize?client_id=1553899901073752144&permissions=8&integration_type=0&scope=bot)`,
                     inline: true,
                 },
                 {

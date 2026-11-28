@@ -8,6 +8,8 @@ data/server/privkey.pem
 bun.lock 
 .env.example
 .env
+.env.*
+.command-register-hash
 
 # Docker
 Dockerfile

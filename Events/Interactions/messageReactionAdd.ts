@@ -4,6 +4,7 @@ import {
     getSuggestionPercentageString,
     isSuggestionMessage,
 } from '../../Functions/suggestionReactions.ts';
+import { fetchGuildPremiumEntitlement } from '../../Functions/premium.ts';
 import ReactionRoles from '../../Schemas/ReactionRoles.ts';
 
 export default {
@@ -31,22 +32,31 @@ export default {
         });
 
         if (reactionRole) {
-            const member = await message.guild.members
-                .fetch({ user: user as Discord.User })
-                .catch(() => null);
-            if (!member) return;
+            let hasPremium = false;
+            try {
+                hasPremium = await fetchGuildPremiumEntitlement(message.guild);
+            } catch (error) {
+                console.error('Failed to check Guardian Premium for reaction roles:', error);
+            }
 
-            const emojiName = reaction.emoji.name;
-            if (emojiName) {
-                const index = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣'].indexOf(
-                    emojiName
-                );
-                if (index !== -1 && reactionRole.roles[index]) {
-                    const role = await message.guild.roles
-                        .fetch(reactionRole.roles[index])
-                        .catch(() => null);
-                    if (role && role instanceof Discord.Role) {
-                        await member.roles.add(role).catch(() => null);
+            if (hasPremium) {
+                const member = await message.guild.members
+                    .fetch({ user: user as Discord.User })
+                    .catch(() => null);
+                if (!member) return;
+
+                const emojiName = reaction.emoji.name;
+                if (emojiName) {
+                    const index = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣'].indexOf(
+                        emojiName
+                    );
+                    if (index !== -1 && reactionRole.roles[index]) {
+                        const role = await message.guild.roles
+                            .fetch(reactionRole.roles[index])
+                            .catch(() => null);
+                        if (role && role instanceof Discord.Role) {
+                            await member.roles.add(role).catch(() => null);
+                        }
                     }
                 }
             }

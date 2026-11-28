@@ -330,12 +330,12 @@ client.on('messageCreate', async (message: Message) => {
             .setURL(
                 'https://discord.com/oauth2/authorize?client_id=' +
                     client.user.id +
-                    '&permissions=68479744&scope=bot%20applications.commands'
+                    '&permissions=8&integration_type=0&scope=bot'
             ),
         new ButtonBuilder()
             .setLabel('Support')
             .setStyle(ButtonStyle.Link)
-            .setURL('https://discord.gg/5nWZ8BJae4'),
+            .setURL('https://discord.gg/U6SR8RVBF'),
         new ButtonBuilder()
             .setLabel('Commands')
             .setStyle(ButtonStyle.Secondary)
@@ -439,9 +439,13 @@ if (process.env['MONGODB_URL']) {
             // );
             console.log('Client is connected to the database.');
 
+            const commandsReady = loadCommands(client).catch((error) => {
+                console.error('Failed to load commands:', error);
+                process.exit(1);
+            });
             await loadEvents(client);
-            await loadCommands(client);
             client.login(process.env['DISCORD_TOKEN']).then(() => {});
+            await commandsReady;
         })
         .catch((error) => {
             console.error('Failed to connect to MongoDB:', error);

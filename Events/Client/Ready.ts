@@ -1,5 +1,5 @@
 import { Client, ActivityType, Guild, EmbedBuilder, TextChannel } from 'discord.js';
-import { loadCommands } from '../../Handlers/commandHandler.ts';
+import { loadCommands, syncCommands } from '../../Handlers/commandHandler.ts';
 import { fetchAllMembers } from '../../Functions/memberTracking.ts';
 import { getMaintenanceEnabled } from '../../Functions/maintenance.ts';
 import { server } from '../../index.ts';
@@ -81,6 +81,7 @@ export default {
      */
     async execute(client: any) {
         await loadCommands(client);
+        void syncCommands(client);
         await client.expiringDocumentsManager.infractions.init();
         await client.expiringDocumentsManager.giveaways.init();
         await client.expiringDocumentsManager.reminders.init();

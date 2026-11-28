@@ -49,7 +49,7 @@ export async function broadcastRaidAlert(
             .setAuthor({
                 name: 'Guardian',
                 iconURL: client.user?.displayAvatarURL({ forceStatic: false }),
-                url: 'https://discord.gg/5nWZ8BJae4',
+                url: 'https://discord.gg/U6SR8RVBF',
             })
             .setDescription(
                 `${raidData.isTest ? '## 🧪 **TEST MODE**\nThis is a test alert to verify the cross-server protection system.\n\n' : '## 🚨 **IMMEDIATE THREAT DETECTED**\n'}` +

@@ -1,42 +1,46 @@
 {
     "emojis": {
         "technology": {
-            "github": "<:github:1471350834632593520>",
-            "nodejs": "<:nodejs:1471350804224020663>",
-            "discord_js": "<:discordjs:1471350726835044468>",
-            "typescript": "<:typescript:1482416484876554412>"
+            "github": "<:github:1574271459583332443>",
+            "nodejs": "<:nodejs:1574271457721196574>",
+            "discord_js": "<:discordjs:1574271461063925963>",
+            "typescript": "<:typescript:1574271354549706802>"
         },
         "discord": {
-            "blurple_discord_at": "<:peekwumpus:1471350868237488232>",
-            "blurple_bot": "<:blurplebot:1471351367397412986>",
-            "blurple_invite": "<:inviteppl:1471350934608154888>",
-            "blurple_employee": "<:blurplestaff:1471350991570862231>",
-            "blurple_members": "<:blurplemembers:1471350990392397867>",
-            "blurple_chat": "<:blurplechat:1471350992888004711>",
-            "blurple_lock": "<:mongodb:1471350770602479863>",
-            "blurple_link": "<:blurplelink:1471352149299433482>"
+            "blurple_discord_at": "<:wumpusss:1574284934766526495>",
+            "blurple_bot": "<:robots:1574284937291501658>",
+            "blurple_invite": "<:invites:1574284938919018566>",
+            "blurple_employee": "<:staffs:1574284940374183936>",
+            "blurple_members": "<:members:1574285836273320036>",
+            "blurple_chat": "<:chats:1574285837716164669>",
+            "blurple_lock": "<:locks:1574285839150743572>",
+            "blurple_link": "<:links:1574285841516335104>"
         },
         "information": {
-            "statistics": "<:stats:1475074330605129738>",
-            "useful_links": "<:linksymbol:1475074402289848401>",
-            "information": "<:information:1475075239263076402>"
+            "statistics": "<:graphs:1574286430434369686>",
+            "useful_links": "<:links:1574285841516335104>",
+            "information": "<:informations:1574286428849053847>"
         },
         "administration": {
-            "administrator": "<:adminsheild:1475074425106726912>",
-            "moderator": "<:gavel:1475075462513426547>",
-            "backup": "<:guidefolder:1475074946391867423>"
+            "administrator": "<:admins:1574287030492594246>",
+            "moderator": "<:mods:1574287032828690574>",
+            "backup": "<:folders:1574287368327012412>"
         },
         "utility": {
-            "public": "<:announce:1475075659490529433>",
-            "utility": "<:merptools:1475075879288967258>"
+            "public": "<:announces:1574432837728473219>",
+            "utility": "<:toools:1574432839452074014>"
         },
         "logging": {
-            "basiclogs": "<:logs:1482419580147204418>",
-            "modlogs": "<:modlog:1482420102585520369>",
-            "suggestlogs": "<:suggestlogs:1482420314276106371>",
-            "announcementlogs": "<:announcelogs:1482420487379353641>",
-            "giveawaylogs": "<:giveaway:1482420642757214322>",
-            "globallogs": "<:globallogs:1482420812714872882>"
+            "basiclogs": "<:basiclogs:1574433198237294704>",
+            "modlogs": "<:modlogs:1574433195305209978>",
+            "suggestlogs": "<:suggestionlogs:1574433505755144282>",
+            "announcementlogs": "<:announces:1574432837728473219>",
+            "giveawaylogs": "<:giveawaylogs:1574433507395117086>",
+            "globallogs": "<:globallogs:1574433503716712498>"
+        },
+        "yes-no": {
+            "yes": "<:yess:1574966671372714035>",
+            "no": "<:noo:1574966669711908974>"
         }
     }
 }

@@ -55,6 +55,15 @@ const CATEGORY_INFO: Record<string, CategoryInfo> = {
     },
 };
 
+const CATEGORY_ORDER = [
+    'administrator',
+    'moderator',
+    'backup',
+    'information',
+    'public',
+    'utility',
+];
+
 export function buildHelpEmbeds(commands: Collection<string, any>, client: Client, user: User) {
     const embeds: EmbedBuilder[] = [];
     const commandsByCategory = new Map<string, { name: string; cmd: any }[]>();
@@ -86,7 +95,7 @@ export function buildHelpEmbeds(commands: Collection<string, any>, client: Clien
             },
             {
                 name: `${emojis.information?.['useful_links'] || '🔗'} **Quick Links**`,
-                value: `**${emojis.discord?.blurple_invite || '🔗'}** [Support Server](${process.env['SUPPORT_SERVER'] || 'https://discord.gg/support'})\n**${emojis.discord?.blurple_bot || '🤖'}** [Bot Invite](${process.env['BOT_INVITE'] || 'https://discord.com/oauth2/authorize?client_id=' + client.user!.id})\n**${emojis.technology?.github || '📚'}** [Documentation](${process.env['DOCUMENTATION'] || 'https://github.com/Guardian-Discord-Bot/Guardian/wiki'})`,
+                value: `**${emojis.discord?.blurple_invite || '🔗'}** [Support Server](${process.env['SUPPORT_SERVER'] || 'https://discord.gg/U6SR8RVBF'})\n**${emojis.discord?.blurple_bot || '🤖'}** [Bot Invite](${process.env['BOT_INVITE'] || 'https://discord.com/oauth2/authorize?client_id=' + client.user!.id + '&permissions=8&integration_type=0&scope=bot'})\n**${emojis.technology?.github || '📚'}** [Documentation](${process.env['DOCUMENTATION'] || 'https://github.com/Guardian-Discord-Bot/Guardian/wiki'})`,
                 inline: true,
             }
         )
@@ -130,17 +139,9 @@ export function buildHelpEmbeds(commands: Collection<string, any>, client: Clien
     embeds.push(overviewEmbed);
 
     // Category pages
-    const categoryOrder = [
-        'administrator',
-        'moderator',
-        'backup',
-        'information',
-        'public',
-        'utility',
-    ];
     const sortedCategories = Array.from(commandsByCategory.entries()).sort(([a], [b]) => {
-        const aIndex = categoryOrder.indexOf(a);
-        const bIndex = categoryOrder.indexOf(b);
+        const aIndex = CATEGORY_ORDER.indexOf(a);
+        const bIndex = CATEGORY_ORDER.indexOf(b);
         if (aIndex === -1 && bIndex === -1) return a.localeCompare(b);
         if (aIndex === -1) return 1;
         if (bIndex === -1) return -1;
@@ -235,7 +236,14 @@ export default {
                         .filter((c) => c.enabled !== false && !c.developer)
                         .map((c) => (c.category || 'utility').toLowerCase())
                 )
-            ).sort();
+            ).sort((a, b) => {
+                const aIndex = CATEGORY_ORDER.indexOf(a);
+                const bIndex = CATEGORY_ORDER.indexOf(b);
+                if (aIndex === -1 && bIndex === -1) return a.localeCompare(b);
+                if (aIndex === -1) return 1;
+                if (bIndex === -1) return -1;
+                return aIndex - bIndex;
+            });
             const idx = categories.indexOf(categoryChoice);
             if (idx >= 0) startPage = idx + 1;
         }

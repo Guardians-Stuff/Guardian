@@ -11,6 +11,10 @@ import Discord, {
 import EmbedGenerator from '../../Functions/embedGenerator.ts';
 import Guilds from '../../Schemas/Guilds.ts';
 import { GuildsManager } from '../../Classes/GuildsManager.ts';
+import emojisConfig from '../../Config/emojis.json' assert { type: 'json' };
+
+const yesEmoji = emojisConfig.emojis['yes-no'].yes;
+const noEmoji = emojisConfig.emojis['yes-no'].no;
 
 interface SetupStep {
     id: number;
@@ -113,7 +117,7 @@ export default {
                         '! Setup has already been completed for this server !',
                         '```',
                         '',
-                        '✅ **Guardian is already configured and ready to use!**',
+                        `${yesEmoji} **Guardian is already configured and ready to use!**`,
                         '',
                         'If you need to make changes, use the specific configuration commands:',
                         '• `/logging setup` - Configure logging channels',
@@ -143,7 +147,7 @@ export default {
                         '- Bot is missing the Moderate Members permissions! -',
                         '```',
                         '',
-                        "❌ Please grant the `Administrator` or `Moderate Members` permission to the bot's role and run `/setup` again.",
+                        `${noEmoji} Please grant the \`Administrator\` or \`Moderate Members\` permission to the bot's role and run \`/setup\` again.`,
                     ].join('\n')
                 );
             return interaction.editReply({ embeds: [embed], components: [] });
@@ -160,7 +164,7 @@ export default {
             embed
                 .setColor('Red')
                 .setDescription(
-                    '❌ Bot role not found. Please ensure the bot has a role in this server.'
+                    `${noEmoji} Bot role not found. Please ensure the bot has a role in this server.`
                 );
             await interaction.editReply({ embeds: [embed], components: [] });
             return;
@@ -223,7 +227,7 @@ export default {
         // Mark guild as set up
         await Guilds.updateOne({ guild: interaction.guild.id }, { $set: { setup: true } });
         // Update the cached document as well
-        if (dbGuild.document) dbGuild.document.setup = true;
+        if (dbGuild) dbGuild.setup = true;
     },
 };
 
@@ -256,11 +260,11 @@ function generateEmbed(count: number, completed: number[], dbGuild: any) {
         let prefix = '🕓';
         if (count > idx) {
             if (completed.includes(step.id)) {
-                prefix = '✅';
+                prefix = yesEmoji;
             } else if (step.warningOnFailure) {
                 prefix = '⚠️';
             } else {
-                prefix = '❌';
+                prefix = noEmoji;
             }
         }
 

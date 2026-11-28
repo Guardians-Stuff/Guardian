@@ -4,6 +4,7 @@ import { GuildsManager } from '../../Classes/GuildsManager.ts';
 import Infractions from '../../Schemas/Infractions.ts';
 import Tickets, { ITicket } from '../../Schemas/Tickets.ts';
 import { closeTicketChannel } from '../../Functions/ticketClose.ts';
+import { hasPremiumGuildEntitlement, premiumRequiredReply } from '../../Functions/premium.ts';
 
 // Store ticket menu data temporarily
 export interface TicketMenuData {
@@ -175,6 +176,10 @@ export async function createTicketWithType(
 
 async function handleOpenTicket(interaction: Discord.ButtonInteraction) {
     if (!interaction.guild) return;
+    if (!hasPremiumGuildEntitlement(interaction)) {
+        return interaction.reply(premiumRequiredReply(interaction.applicationId));
+    }
+
     const guild = await GuildsManager.fetch(interaction.guild.id);
     if (!guild.tickets.enabled)
         return interaction.reply({
