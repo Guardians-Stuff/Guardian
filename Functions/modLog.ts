@@ -1,13 +1,7 @@
 import Discord from 'discord.js';
 import { GuildsManager } from '../Classes/GuildsManager.ts';
 
-/**
- * Sends a log embed to the mod logs channel if logging is enabled.
- * @param {Discord.Guild} guild - The guild
- * @param {GuildsManager} dbGuild - The guild database document
- * @param {Discord.EmbedBuilder} embed - The embed to send
- * @param {Discord.AttachmentBuilder[]} [files] - Optional files to attach
- */
+
 export async function sendModLog(
     guild: Discord.Guild,
     dbGuild: GuildsManager,

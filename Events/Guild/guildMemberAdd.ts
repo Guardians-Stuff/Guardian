@@ -133,7 +133,6 @@ export default {
                         .setTitle('Automod: Anti Raid');
                     await sendModLog(member.guild, guild, logEmbed);
 
-                    // Broadcast cross-server raid alert
                     const raidData = {
                         joinCount,
                         joinWithin: guild.antiraid.joinWithin,

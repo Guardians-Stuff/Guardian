@@ -7,15 +7,15 @@ export default {
     name: 'guildUpdate',
     async execute(oldGuild: Guild, newGuild: Guild) {
         try {
-            // Check if the guild name has changed
+
             if (oldGuild.name !== newGuild.name) {
-                // Update the guild name in the database
+
                 await GuildsModel.updateOne(
                     { guild: newGuild.id },
-                    { 
-                        $set: { 
-                            guildName: newGuild.name 
-                        } 
+                    {
+                        $set: {
+                            guildName: newGuild.name
+                        }
                     }
                 ).catch((error) => {
                     console.error(`Failed to update guild name for ${newGuild.id}:`, error);

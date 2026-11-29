@@ -1,5 +1,5 @@
 import { SlashCommandBuilder, ChatInputCommandInteraction } from 'discord.js';
-// @ts-ignore — generate-password has no bundled types
+
 import passwordGenerator from 'generate-password';
 
 export default {

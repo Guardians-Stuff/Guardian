@@ -48,7 +48,7 @@ class TranslationService {
                         return cached.text;
                     }
 
-                    // Dynamic import with caching
+
                     const translate = (await import('@iamtraction/google-translate')).default;
                     const result = await translate(item.text, { from: 'en', to: item.targetLang });
 
@@ -98,7 +98,6 @@ class TranslationService {
     }
 
     translate(text: string, targetLang: string): Promise<string> {
-        // Fast path for empty or English content
         if (!text || !targetLang || targetLang.toLowerCase() === 'en' || text.trim().length === 0) {
             return Promise.resolve(text || '');
         }
@@ -110,13 +109,12 @@ class TranslationService {
             return Promise.resolve(cached.text);
         }
 
-        // Check for identical pending requests
+
         if (this.pendingRequests.has(key)) {
             return this.pendingRequests.get(key)!;
         }
 
         const promise = new Promise<string>((resolve, reject) => {
-            // Drop oldest items if queue is full
             if (this.queue.length >= this.maxQueueSize) {
                 const dropped = this.queue.shift();
                 if (dropped) {
@@ -134,7 +132,6 @@ class TranslationService {
 
             this.queue.push(queueItem);
 
-            // Reduced timeout for faster failure
             setTimeout(() => {
                 const index = this.queue.indexOf(queueItem);
                 if (index > -1) {
@@ -150,7 +147,6 @@ class TranslationService {
             this.pendingRequests.delete(key);
         });
 
-        // Start processing immediately
         setImmediate(() => this.processQueue());
 
         return promise;

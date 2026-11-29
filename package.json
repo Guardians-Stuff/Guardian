@@ -4,11 +4,14 @@
     "main": "index.ts",
     "type": "module",
     "license": "Apache",
+    "engines": {
+        "node": ">=18.17.0"
+    },
     "scripts": {
-        "start": "bun tsx index.ts",
-        "dev": "bun tsx --watch shard.ts",
-        "start-no-shard": "bun tsx index.ts",
-        "dev-no-shard": "bun tsx --watch index.ts",
+        "start": "tsx index.ts",
+        "dev": "tsx --watch shard.ts",
+        "start-no-shard": "tsx index.ts",
+        "dev-no-shard": "tsx --watch index.ts",
         "docker:build": "docker build -t guardian-bot .",
         "docker:run": "docker run -p 3000:3000 --env-file .env guardian-bot",
         "docker:compose": "docker-compose up -d",
@@ -43,6 +46,7 @@
         "prettier": "^3.8.1",
         "qrcode": "^1.5.4",
         "statcord.js": "^3.4.3",
+        "tsx": "^4.21.0",
         "urban": "^0.3.4",
         "weather-js": "^2.0.0",
         "wikijs": "^6.4.1",
@@ -54,7 +58,6 @@
         "@types/glob": "^8.1.0",
         "@types/mathjs": "^9.4.1",
         "@types/ms": "^2.1.0",
-        "tsx": "^4.21.0",
         "typescript": "^5.9.3"
     }
 }

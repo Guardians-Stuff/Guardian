@@ -41,7 +41,7 @@ export default {
             };
         }
 
-        // Enhanced infraction embed for user DM
+
         const infractionEmbed = new EmbedBuilder()
             .setColor(0xeb459e)
             .setTitle('⚠️ Warning Issued')
@@ -71,7 +71,6 @@ export default {
             active: false,
         });
 
-        // Enhanced moderation log embed
         const modEmbed = new EmbedBuilder()
             .setColor(0xeb459e)
             .setTitle('⚠️ Member Warning')
@@ -101,7 +100,6 @@ export default {
 
         await sendModLog(interaction.guild, dbGuild, modEmbed);
 
-        // Enhanced response embed for moderator
         const responseEmbed = new EmbedBuilder()
             .setColor(0x57f287)
             .setTitle('✅ Warning Successfully Issued')

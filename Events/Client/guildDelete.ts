@@ -12,7 +12,7 @@ export default {
     name: 'guildDelete',
     async execute(guild: Guild, client: Client<true>) {
         try {
-            // Delete guild data from database
+
             await GuildsModel.deleteOne({ guild: guild.id }).catch((error) => {
                 console.error(`Failed to delete guild data for ${guild.id}:`, error);
             });
@@ -57,14 +57,14 @@ export default {
                         inline: true
                     }
                 )
-                .setFooter({ 
+                .setFooter({
                     text: `Total Servers: ${client.guilds.cache.size} • Guardian Bot`,
                     iconURL: client.user?.displayAvatarURL({ size: 64 }) || undefined
                 })
                 .setTimestamp();
 
             await logChannel.send({ embeds: [embed] });
-            
+
             console.log(`❌ Left server: ${guild.name} (${guild.id})`);
         } catch (error) {
             console.error('Error in guildDelete event:', error);

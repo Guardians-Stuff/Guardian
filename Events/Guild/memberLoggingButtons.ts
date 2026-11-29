@@ -2,10 +2,7 @@ import Discord from 'discord.js';
 
 export default {
     name: 'interactionCreate',
-    /**
-     * @param {Discord.Interaction} interaction
-     * @param {Discord.Client} client
-     */
+
     async execute(interaction: Discord.Interaction, client: Discord.Client) {
         if (!interaction.isButton()) return;
 
@@ -77,7 +74,7 @@ export default {
             return interaction.reply({ embeds: [errorEmbed], ephemeral: true });
         }
 
-        if (!member) return; // Should be handled by errorArray but for TS safety
+        if (!member) return;
 
         switch (action) {
             case 'Kick': {

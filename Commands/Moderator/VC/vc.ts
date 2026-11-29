@@ -48,7 +48,7 @@ export default {
         const user = interaction.options.getUser('user', true);
         const reason = interaction.options.getString('reason') || 'Unspecified reason.';
 
-        // Prevent self-moderation
+
         if (user.id === interaction.user.id) {
             return {
                 embeds: [
@@ -60,7 +60,7 @@ export default {
             };
         }
 
-        // Check if target is in a voice channel
+
         const member = await interaction.guild.members.fetch({ user: user.id }).catch(() => null);
         if (!member) {
             return {
@@ -76,7 +76,7 @@ export default {
             };
         }
 
-        // Check permissions hierarchy
+
         const interactionMember = interaction.member as GuildMember;
         if (
             interactionMember.roles.highest.position <= member.roles.highest.position &&
@@ -95,7 +95,7 @@ export default {
         let success = false;
         let actionDescription = '';
         let logTitle = '';
-        let logColor = 0x5865f2; // Discord blue
+        let logColor = 0x5865f2;
 
         try {
             switch (type) {
@@ -111,7 +111,7 @@ export default {
                     success = true;
                     actionDescription = `🔊 **Voice Unmuted** in ${member.voice.channel.toString()}`;
                     logTitle = '🔊 Member Voice Unmuted';
-                    logColor = 0x57f287; // Green
+                    logColor = 0x57f287;
                     break;
 
                 case 'deafen':
@@ -126,7 +126,7 @@ export default {
                     success = true;
                     actionDescription = `🔊 **Voice Undeafened** in ${member.voice.channel.toString()}`;
                     logTitle = '🔊 Member Voice Undeafened';
-                    logColor = 0x57f287; // Green
+                    logColor = 0x57f287;
                     break;
 
                 case 'kick':
@@ -134,9 +134,9 @@ export default {
                     success = true;
                     actionDescription = `👢 **Kicked from voice** ${member.voice.channel.toString()}`;
                     logTitle = '👢 Member Voice Kicked';
-                    logColor = 0xed4245; // Red
+                    logColor = 0xed4245;
 
-                    // Log voice kick as infraction
+
                     await Infractions.create({
                         guild: interaction.guild.id,
                         user: member.id,
@@ -174,7 +174,7 @@ export default {
             };
         }
 
-        // Create moderation log embed
+
         const modEmbed = new EmbedBuilder()
             .setColor(logColor)
             .setTitle(logTitle)
@@ -207,7 +207,6 @@ export default {
 
         await sendModLog(interaction.guild, dbGuild, modEmbed);
 
-        // Create response embed
         const responseEmbed = new EmbedBuilder()
             .setColor(logColor)
             .setTitle(`✅ Voice ${type.charAt(0).toUpperCase() + type.slice(1)} Successful`)

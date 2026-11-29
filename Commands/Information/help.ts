@@ -11,7 +11,7 @@ import Discord, {
 } from 'discord.js';
 import EmbedGenerator from '../../Functions/embedGenerator.ts';
 import { translateText } from '../../Functions/translate.ts';
-// @ts-ignore
+
 import emojisConfig from '../../Config/emojis.json' assert { type: 'json' };
 
 const emojis = emojisConfig.emojis;
@@ -71,14 +71,14 @@ export function buildHelpEmbeds(commands: Collection<string, any>, client: Clien
     for (const [name, cmd] of commands) {
         if (cmd.enabled === false || cmd.developer) continue;
         const category = (cmd.category || 'utility').toLowerCase();
-        if (category === 'developer') continue; // Explicitly exclude developer category
+        if (category === 'developer') continue;
         if (!commandsByCategory.has(category)) {
             commandsByCategory.set(category, []);
         }
         commandsByCategory.get(category)!.push({ name, cmd });
     }
 
-    // Page 1: Overview
+
     const overviewEmbed = new EmbedBuilder()
         .setColor(0x5865f2)
         .setAuthor({
@@ -138,7 +138,6 @@ export function buildHelpEmbeds(commands: Collection<string, any>, client: Clien
 
     embeds.push(overviewEmbed);
 
-    // Category pages
     const sortedCategories = Array.from(commandsByCategory.entries()).sort(([a], [b]) => {
         const aIndex = CATEGORY_ORDER.indexOf(a);
         const bIndex = CATEGORY_ORDER.indexOf(b);

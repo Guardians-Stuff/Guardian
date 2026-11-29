@@ -4,10 +4,7 @@ import { GuildsManager } from '../../Classes/GuildsManager.ts';
 
 export default {
     name: 'messageUpdate',
-    /**
-     * @param {Discord.Message | Discord.PartialMessage} oldMessage
-     * @param {Discord.Message | Discord.PartialMessage} newMessage
-     */
+
     async execute(
         oldMessage: Discord.Message | Discord.PartialMessage,
         newMessage: Discord.Message | Discord.PartialMessage

@@ -7,10 +7,7 @@ const __dirname = path.dirname(__filename);
 
 const maintenancePath = path.join(__dirname, '../Config/maintenance.json');
 
-/**
- * Get whether maintenance mode is enabled.
- * @returns {boolean}
- */
+
 export function getMaintenanceEnabled(): boolean {
     try {
         if (!fs.existsSync(maintenancePath)) return false;
@@ -21,10 +18,7 @@ export function getMaintenanceEnabled(): boolean {
     }
 }
 
-/**
- * Set whether maintenance mode is enabled.
- * @param {boolean} enabled
- */
+
 export function setMaintenanceEnabled(enabled: boolean): void {
     const data = { enabled: !!enabled };
     fs.writeFileSync(maintenancePath, JSON.stringify(data, null, 4), 'utf8');

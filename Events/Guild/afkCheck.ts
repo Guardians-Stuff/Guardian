@@ -3,13 +3,11 @@ import AFK from '../../Schemas/AFK.ts';
 
 export default {
     name: 'messageCreate',
-    /**
-     * @param {Discord.Message} message
-     */
+
     async execute(message: Discord.Message) {
         if (message.author.bot) return;
 
-        // Check if the author is AFK, remove them on message
+
         const authorAFK = await AFK.findOne({ user: message.author.id });
         if (authorAFK) {
             await AFK.deleteOne({ user: message.author.id });
@@ -23,8 +21,8 @@ export default {
             );
         }
 
-        // Check if any mentioned users are AFK
-        if (message.mentions.has(message.client.user!)) return; // Ignore mentions of the bot
+
+        if (message.mentions.has(message.client.user!)) return;
 
         const mentionedUsers = message.mentions.users;
         if (mentionedUsers.size === 0) return;

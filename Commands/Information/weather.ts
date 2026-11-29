@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, ChatInputCommandInteraction, Client } from 'discord.js';
 import * as EmbedGenerator from '../../Functions/embedGenerator.ts';
-// @ts-ignore — weather-js has no types
+
 import weather from 'weather-js';
 
 export default {

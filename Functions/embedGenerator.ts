@@ -18,9 +18,7 @@ const COLORS = {
     info: 'Blue',
 } as const;
 
-/**
- * @param description
- */
+
 export function basicEmbed(description?: string): EmbedBuilder {
     const embed = new EmbedBuilder().setColor(COLORS.success);
     if (description) embed.setDescription(description);
@@ -28,21 +26,12 @@ export function basicEmbed(description?: string): EmbedBuilder {
     return embed;
 }
 
-/**
- * @param description
- */
+
 export function errorEmbed(description: string = 'There was an error.'): EmbedBuilder {
     return new EmbedBuilder().setColor(COLORS.error).setDescription(description);
 }
 
-/**
- * @param guild
- * @param issuer
- * @param type
- * @param duration
- * @param expires
- * @param reason
- */
+
 export function infractionEmbed(
     guild: Guild,
     issuer: string,
@@ -82,13 +71,7 @@ export function infractionEmbed(
         .setTimestamp();
 }
 
-/**
- *
- * @param interaction
- * @param embeds
- * @param ephemeral
- * @param targetLang
- */
+
 export async function pagesEmbed(
     interaction: ChatInputCommandInteraction,
     embeds: EmbedBuilder[],

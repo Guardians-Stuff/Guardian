@@ -4,7 +4,7 @@ import {
     ChatInputCommandInteraction,
     Client,
 } from 'discord.js';
-// @ts-ignore — Backup schema may not have types
+
 import backupSchema from '../../Schemas/Backup.ts';
 
 export default {

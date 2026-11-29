@@ -1,8 +1,4 @@
-/**
- * @template T
- * @param original
- * @param values
- */
+
 export function pickUnique<T>(original: T[], values: number): T[] {
     const array = [...original];
     const picked: T[] = [];

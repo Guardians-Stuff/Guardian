@@ -1,13 +1,11 @@
 import Discord from 'discord.js';
 import { GuildsManager } from '../Classes/GuildsManager.ts';
 
-/**
- * @param {Discord.Client} client
- */
+
 export async function fetchAllMembers(client: Discord.Client): Promise<void> {
     const guilds = await client.guilds.fetch().catch(() => null);
     if (!guilds) {
-        // Add a delay before retrying to prevent infinite recursion
+
         await new Promise((resolve) => setTimeout(resolve, 1000));
         return await fetchAllMembers(client);
     }
@@ -24,12 +22,9 @@ export async function fetchAllMembers(client: Discord.Client): Promise<void> {
     for (const guild of fetchedGuilds) await addGuild(guild);
 }
 
-/**
- * @param {Discord.Guild} guild
- * @param {number} retries
- */
+
 export async function addGuild(guild: Discord.Guild, retries = 0): Promise<void> {
-    // Check if guild.members exists and has fetch method
+
     if (!guild.members || typeof guild.members.fetch !== 'function') {
         return;
     }
@@ -49,18 +44,14 @@ export async function addGuild(guild: Discord.Guild, retries = 0): Promise<void>
     dbGuild.members = [...members.keys()];
 }
 
-/**
- * @param {Discord.Guild} guild
- */
+
 export async function removeGuild(guild: Discord.Guild): Promise<void> {
     const dbGuild = await GuildsManager.fetch(guild.id);
 
     dbGuild.members = [];
 }
 
-/**
- * @param {Discord.GuildMember | Discord.PartialGuildMember} member
- */
+
 export async function addMember(
     member: Discord.GuildMember | Discord.PartialGuildMember
 ): Promise<void> {
@@ -72,9 +63,7 @@ export async function addMember(
     }
 }
 
-/**
- * @param {Discord.GuildMember | Discord.PartialGuildMember} member
- */
+
 export async function removeMember(
     member: Discord.GuildMember | Discord.PartialGuildMember
 ): Promise<void> {

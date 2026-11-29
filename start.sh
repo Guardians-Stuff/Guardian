@@ -10,12 +10,12 @@ if [ ! -f ".env" ]; then
 fi
 
 echo "📦 Installing/updating dependencies..."
-bun install
+npm install
 
 export NODE_ENV=production
 
 echo "🚀 Launching Guardian Bot..."
-bun run start
+npm run start
 
 if [ $? -eq 0 ]; then
     echo "✅ Guardian Bot started successfully!"

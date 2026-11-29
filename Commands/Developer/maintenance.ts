@@ -16,7 +16,7 @@ export default {
         ),
 
     async execute(interaction: ChatInputCommandInteraction, client: any) {
-        // Double-check developer permission for additional security
+
         if (interaction.user.id !== '1447738202600505407') {
             return {
                 embeds: [

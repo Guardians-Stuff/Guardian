@@ -23,8 +23,8 @@ export default {
         .setDescription('Lists all servers the bot is in.'),
 
     async execute(interaction: ChatInputCommandInteraction, client: Client) {
-        // Check if user is a developer
-        const developerIds = ['1447738202600505407']; // Add your developer IDs here
+
+        const developerIds = ['1447738202600505407'];
         if (!developerIds.includes(interaction.user.id)) {
             await interaction.reply({
                 embeds: [EmbedGenerator.errorEmbed('❌ This command is restricted to developers only.')],

@@ -1,16 +1,6 @@
 import Discord from 'discord.js';
 
-/**
- * Apply or remove a simple server-wide lockdown for @everyone.
- *
- * - When active, members with only @everyone will be unable to send messages
- *   in normal text/announcement channels.
- * - When deactivated, the SendMessages overwrite for @everyone is reset to
- *   inherit from the channel defaults (set to null).
- *
- * @param {Discord.Guild} guild
- * @param {boolean} active
- */
+
 export async function setLockdown(guild: Discord.Guild, active: boolean): Promise<void> {
     if (!guild || !guild.roles || !guild.channels) return;
 

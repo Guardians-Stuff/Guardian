@@ -8,11 +8,7 @@ import ReactionRoles from '../../Schemas/ReactionRoles.ts';
 
 export default {
     name: 'messageReactionRemove',
-    /**
-     * @param {Discord.MessageReaction} reaction
-     * @param {Discord.User} user
-     * @param {Discord.Client} client
-     */
+
     async execute(
         reaction: Discord.MessageReaction | Discord.PartialMessageReaction,
         user: Discord.User | Discord.PartialUser,
@@ -71,6 +67,6 @@ async function updateSuggestionEmbedReactions(
         const newEmbed = new Discord.EmbedBuilder(oldEmbed.data).setFooter({ text: footerText });
         await msg.edit({ embeds: [newEmbed] });
     } catch {
-        // ignore
+
     }
 }

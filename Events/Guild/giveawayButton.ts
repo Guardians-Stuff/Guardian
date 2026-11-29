@@ -2,16 +2,14 @@ import * as Discord from 'discord.js';
 import Moment from 'moment';
 import EmbedGenerator from '../../Functions/embedGenerator.ts';
 import Giveaways from '../../Schemas/Giveaways.ts';
-// @ts-ignore
+
 import emojisConfig from '../../Config/emojis.json' assert { type: 'json' };
 
 const emojis = emojisConfig.emojis;
 
 export default {
     name: 'interactionCreate',
-    /**
-     * @param {Discord.Interaction} interaction
-     */
+
     async execute(interaction: Discord.Interaction) {
         if (!interaction.isButton() || interaction.customId !== 'giveaway') return;
 

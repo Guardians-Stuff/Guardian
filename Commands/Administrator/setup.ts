@@ -106,7 +106,7 @@ export default {
     async execute(interaction: ChatInputCommandInteraction, client: Client, dbGuild: any) {
         if (!interaction.guild) return;
 
-        // Check if setup is already completed
+
         if (dbGuild?.setup) {
             const embed = EmbedGenerator.basicEmbed()
                 .setTitle('🛡️ Guardian Setup')
@@ -128,7 +128,7 @@ export default {
                         '> *Use `/help` to see all available configuration commands.*'
                     ].join('\n')
                 );
-            
+
             return interaction.reply({ embeds: [embed], ephemeral: true });
         }
 
@@ -170,21 +170,19 @@ export default {
             return;
         }
 
-        // Get roles that the bot actually needs to manage
         const rolesToManage: string[] = [];
         if (dbGuild?.tickets?.role) rolesToManage.push(dbGuild.tickets.role);
         if (dbGuild?.autorole?.role) rolesToManage.push(dbGuild.autorole.role);
         if (dbGuild?.verification?.role) rolesToManage.push(dbGuild.verification.role);
-        
-        // Filter to only roles that exist and are above the bot
+
         const problematicRoles = interaction.guild.roles.cache.filter(
-            (role) => 
-                role.position > botRole.position && 
-                !role.managed && 
+            (role) =>
+                role.position > botRole.position &&
+                !role.managed &&
                 role.editable &&
                 rolesToManage.includes(role.id)
         );
-        
+
         if (problematicRoles.size > 0) {
             const roleNames = problematicRoles.map(r => r.name).join('`, `');
             const embed = generateEmbed(1, [0], dbGuild);
@@ -224,9 +222,9 @@ export default {
             components: getSetupComponents(dbGuild),
         });
 
-        // Mark guild as set up
+
         await Guilds.updateOne({ guild: interaction.guild.id }, { $set: { setup: true } });
-        // Update the cached document as well
+
         if (dbGuild) dbGuild.setup = true;
     },
 };

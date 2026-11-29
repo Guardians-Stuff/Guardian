@@ -110,7 +110,6 @@ export async function syncCommands(client: GuardianClient): Promise<void> {
     try {
         previousHash = (await fs.readFile(REGISTER_HASH_PATH, 'utf8')).trim();
     } catch {
-        // First run, or the cache file was removed.
     }
 
     if (previousHash === payloadHash) {

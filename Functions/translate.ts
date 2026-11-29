@@ -6,9 +6,7 @@ interface MaskResult {
     commands: string[];
 }
 
-/**
- * Masks slash command names (e.g. /help, /language) so they are not translated.
- */
+
 function maskSlashCommands(text: string): MaskResult {
     const cmdPattern = /\/[\w-]+/g;
     const commands = [...new Set(text.match(cmdPattern) || [])];
@@ -20,9 +18,7 @@ function maskSlashCommands(text: string): MaskResult {
     return { masked, commands };
 }
 
-/**
- * Restores slash command names after translation.
- */
+
 function unmaskSlashCommands(text: string, commands: string[]): string {
     let result = text;
     commands.forEach((cmd, i) => {
@@ -33,19 +29,16 @@ function unmaskSlashCommands(text: string, commands: string[]): string {
     return result;
 }
 
-/**
- * Translates text to the target language.
- */
+
 export async function translateText(
     text: string | null | undefined,
     targetLang: string | null | undefined
 ): Promise<string> {
-    // Fast path: early returns for common cases
     if (!text || typeof text !== 'string' || !targetLang || targetLang.toLowerCase() === 'en') {
         return text || '';
     }
 
-    // Skip translation for very short or empty content
+
     const trimmedText = text.trim();
     if (trimmedText.length === 0 || trimmedText.length < 2) {
         return text;
@@ -60,14 +53,11 @@ export async function translateText(
     }
 }
 
-/**
- * Translates response content and embeds to the user's language.
- */
+
 export async function translateResponse(
     response: any,
     targetLang: string | null | undefined
 ): Promise<any> {
-    // Fast path: early return for invalid responses
     if (!response || !targetLang || targetLang.toLowerCase() === 'en') return response;
 
     try {
@@ -77,18 +67,16 @@ export async function translateResponse(
             embeds: Array.isArray(response.embeds) ? [...response.embeds] : [],
         };
 
-        // Translate content if present
         if (translated.content) {
             translated.content = await translateText(translated.content, targetLang);
         }
 
-        // Translate embeds in parallel
+
         if (translated.embeds.length > 0) {
             const embedPromises = translated.embeds.map(async (embed: any) => {
                 if (!(embed instanceof EmbedBuilder)) return embed;
                 const data: any = embed.data || {};
 
-                // Batch translate all embed properties
                 const [descTrans, titleTrans, authorTrans, footerTrans] = await Promise.all([
                     data.description
                         ? translateText(data.description, targetLang)
@@ -102,7 +90,6 @@ export async function translateResponse(
                         : Promise.resolve(null),
                 ]);
 
-                // Apply translations
                 if (descTrans) embed.setDescription(descTrans);
                 if (titleTrans) embed.setTitle(titleTrans);
                 if (authorTrans) {
@@ -119,7 +106,7 @@ export async function translateResponse(
                     });
                 }
 
-                // Translate fields in parallel if they exist
+
                 if (data.fields?.length) {
                     const fieldPromises = data.fields.map(async (field: any) => {
                         const [nameTrans, valueTrans] = await Promise.all([

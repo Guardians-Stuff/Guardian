@@ -193,33 +193,12 @@ app.use('/', router);
 export { client, server };
 
 client.on('clientReady', async () => {
-    // console.log(`[SHARD ${client.shard?.ids[0] || 0}] Client is ready!`);
-    // console.log(`[SHARD ${client.shard?.ids[0] || 0}] Logged in as ${client.user?.tag}`);
-    // console.log(`[SHARD ${client.shard?.ids[0] || 0}] Guilds: ${client.guilds.cache.size}`);
     console.log(`Client is ready!`);
     console.log(`Logged in as ${client.user?.tag}`);
     console.log(`Guilds: ${client.guilds.cache.size}`);
 
-    // client.shardInfo = {
-    //     id: client.shard?.ids[0] || 0,
-    //     count: client.shard?.count || 1,
-    // };
 
-    // if (client.shard) {
-    //     try {
-    //         const { manager } = await import('./shard.ts');
-    //         client.shardManager = {
-    //             broadcastToAll: manager.broadcastToAll.bind(manager),
-    //             sendToShard: manager.sendToShard.bind(manager),
-    //             getGlobalStats: manager.getGlobalStats.bind(manager),
-    //             findUserGuilds: manager.findUserGuilds.bind(manager),
-    //             restartShard: manager.restartShard.bind(manager),
-    //             getShardHealth: manager.getShardHealth.bind(manager),
-    //         };
-    //     } catch (error) {
-    //         console.error('Failed to initialize shard manager:', error);
-    //     }
-    // }
+
 });
 
 client.on('messageCreate', async (message: Message) => {
@@ -231,15 +210,12 @@ client.on('messageCreate', async (message: Message) => {
         .replace(new RegExp(`<@!?${client.user.id}>`, 'g'), '')
         .trim();
 
-    // Secret rocky command
     if (contentWithoutBotMention === 'rocky') {
-        // Check if user exists in database
         let userDoc = await Users.findOne({
             user: message.author.id,
             guild: message.guild?.id,
         }).catch(() => null);
 
-        // Create user document if it doesn't exist
         if (!userDoc) {
             userDoc = new Users({
                 user: message.author.id,
@@ -247,16 +223,13 @@ client.on('messageCreate', async (message: Message) => {
             });
         }
 
-        // Check if user already knows this secret word
         if (userDoc.secretWords.includes('rocky')) {
             await message.reply({ content: 'You already know it!' });
         } else {
-            // Add the secret word to user's known secrets
             userDoc.secretWords.push('rocky');
             await userDoc.save();
             await message.reply({ content: ':o you won! Your now special :3' });
 
-            // Log to channel
             const secretChannelId = '1481683980767199373';
             const secretChannel = await client.channels.fetch(secretChannelId).catch(() => null);
 
@@ -434,9 +407,7 @@ Mongoose.set('strictQuery', false);
 if (process.env['MONGODB_URL']) {
     Mongoose.connect(process.env['MONGODB_URL'])
         .then(async () => {
-            // console.log(
-            //     `[SHARD ${client.shard?.ids[0] || 0}] Client is connected to the database.`
-            // );
+
             console.log('Client is connected to the database.');
 
             const commandsReady = loadCommands(client).catch((error) => {

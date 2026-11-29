@@ -5,22 +5,19 @@ import { getMaintenanceEnabled } from '../../Functions/maintenance.ts';
 import { server } from '../../index.ts';
 import { StatcordManager } from '../../Functions/statcordManager.ts';
 
-/**
- * Sends a startup notification to the specified channel
- * @param {Client} client
- */
+
 async function sendStartupNotification(client: Client) {
     try {
         const channelId = '1481375968332349500';
         const channel = await client.channels.fetch(channelId).catch(() => null);
 
         if (!channel || !(channel instanceof TextChannel)) {
-            // console.log(`Could not find startup notification channel: ${channelId}`);
+
             return;
         }
 
         if (!client.user) {
-            // console.log('Client user is not available');
+
             return;
         }
 
@@ -67,18 +64,14 @@ async function sendStartupNotification(client: Client) {
             .setTimestamp();
 
         await channel.send({ embeds: [startupEmbed] });
-        //console.log(`Startup notification sent to channel: ${channelId}`);
     } catch (error) {
-        //console.error('Failed to send startup notification:', error);
     }
 }
 
 export default {
     name: 'clientReady',
     once: true,
-    /**
-     * @param {Client} client
-     */
+
     async execute(client: any) {
         await loadCommands(client);
         void syncCommands(client);
@@ -95,7 +88,7 @@ export default {
             );
         }
 
-        //server.listen(2054, () => { });
+
 
         const maintenanceMode = getMaintenanceEnabled();
         if (maintenanceMode) {
@@ -114,7 +107,6 @@ export default {
             0
         );
 
-        // Get shard information
         const shardId = client.shard?.ids[0] || 0;
         const shardCount = client.shard?.count || 1;
 
@@ -143,15 +135,13 @@ export default {
                 activities: [statuses[statusIndex]],
                 status: 'online',
             });
-        }, 15000); // Rotate every 15 seconds
+        }, 15000);
 
         await fetchAllMembers(client);
 
-        // Initialize Statcord
         const statcordManager = new StatcordManager(client);
         await statcordManager.start();
 
-        // Send startup notification to specified channel
         await sendStartupNotification(client);
     },
 };

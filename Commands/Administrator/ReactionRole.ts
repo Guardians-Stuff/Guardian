@@ -95,7 +95,6 @@ export default {
                 roles: roles.map((role) => role.id),
             });
 
-            // Start the hourly update task
             startRoleCountUpdate(interaction.guild, sent.id);
 
             const logEmbed = EmbedGenerator.basicEmbed(
@@ -120,9 +119,7 @@ export default {
     },
 };
 
-/**
- * Starts an hourly task to update the member counts in reaction role messages
- */
+
 function startRoleCountUpdate(guild: Guild, messageId: string) {
     const updateInterval = setInterval(async () => {
         try {
@@ -168,5 +165,5 @@ function startRoleCountUpdate(guild: Guild, messageId: string) {
             console.error('Failed to update reaction role message:', error);
             clearInterval(updateInterval);
         }
-    }, 3600000); // 1 hour
+    }, 3600000);
 }

@@ -1,7 +1,7 @@
 import { SlashCommandSubcommandBuilder, ChatInputCommandInteraction, Client } from 'discord.js';
 import * as EmbedGenerator from '../../../Functions/embedGenerator.ts';
 import { sendModLog } from '../../../Functions/modLog.ts';
-// @ts-ignore — Notes schema may not have types
+
 import Notes from '../../../Schemas/Notes.ts';
 
 export default {

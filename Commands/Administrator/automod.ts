@@ -26,7 +26,7 @@ function isAutomodEnabled(doc: any, feature: string): boolean {
     const path = AUTOMOD_PATHS[feature];
     if (!path) return false;
     const val = path.split('.').reduce((o, k) => o?.[k], doc || {});
-    // @ts-ignore
+
     const schemaPath = Guilds.schema.path(path + '.enabled');
     const defaultEnabled = schemaPath?.defaultValue ?? false;
     return (val?.enabled ?? defaultEnabled) === true;

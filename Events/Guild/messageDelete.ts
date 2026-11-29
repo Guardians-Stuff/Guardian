@@ -4,9 +4,7 @@ import { GuildsManager } from '../../Classes/GuildsManager.ts';
 
 export default {
     name: 'messageDelete',
-    /**
-     * @param {Discord.Message | Discord.PartialMessage} message
-     */
+
     async execute(message: Discord.Message | Discord.PartialMessage) {
         if (!message.guild) return;
 

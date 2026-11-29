@@ -1,6 +1,6 @@
 {
     "compilerOptions": {
-        // Environment setup & latest features
+
         "lib": ["ESNext"],
         "target": "ESNext",
         "module": "ESNext",
@@ -8,29 +8,29 @@
         "jsx": "react-jsx",
         "allowJs": true,
         "checkJs": false,
-        // Bundler mode
+
         "moduleResolution": "bundler",
         "allowImportingTsExtensions": true,
         "verbatimModuleSyntax": false,
         "noEmit": true,
         "noEmitOnError": true,
-        // Best practices
+
         "strict": true,
         "skipLibCheck": true,
         "noFallthroughCasesInSwitch": true,
         "noUncheckedIndexedAccess": true,
         "noImplicitOverride": true,
-        // Some stricter flags (disabled by default)
+
         "noUnusedLocals": true,
         "noUnusedParameters": true,
         "noPropertyAccessFromIndexSignature": true,
         "noImplicitAny": true,
         "noImplicitThis": true,
         "noImplicitReturns": true,
-        // Needed for MikroORM
+
         "emitDecoratorMetadata": true,
         "experimentalDecorators": true,
-        // Paths for a cleaner codebase
+
         "baseUrl": ".",
         "paths": {}
     }

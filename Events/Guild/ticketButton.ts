@@ -6,7 +6,7 @@ import Tickets, { ITicket } from '../../Schemas/Tickets.ts';
 import { closeTicketChannel } from '../../Functions/ticketClose.ts';
 import { hasPremiumGuildEntitlement, premiumRequiredReply } from '../../Functions/premium.ts';
 
-// Store ticket menu data temporarily
+
 export interface TicketMenuData {
     guild: Discord.Guild;
     channel: Discord.TextChannel;
@@ -18,7 +18,7 @@ export interface TicketMenuData {
 
 export const ticketMenuData = new Map<string, TicketMenuData>();
 
-// Ticket options with emojis and descriptions
+
 export const TICKET_OPTIONS: Record<string, { title: string; description: string; color: number }> =
     {
         '📝': {
@@ -53,7 +53,7 @@ export const TICKET_OPTIONS: Record<string, { title: string; description: string
         },
     };
 
-/** Sanitize channel name for Discord (alphanumeric, hyphen, underscore; max 100 chars) */
+
 function sanitizeTicketChannelName(name: string): string {
     const sanitized = name
         .replace(/[^a-zA-Z0-9\-_]/g, '-')
@@ -64,9 +64,7 @@ function sanitizeTicketChannelName(name: string): string {
 
 export default {
     name: 'interactionCreate',
-    /**
-     * @param {Discord.Interaction} interaction
-     */
+
     async execute(interaction: Discord.Interaction) {
         if (interaction.isButton()) {
             const customId = interaction.customId;
@@ -93,10 +91,10 @@ export async function createTicketWithType(
     if (!ticketOption) return;
 
     try {
-        // Update the ticket with the selected type
+
         await Tickets.updateOne({ _id: ticketId }, { $set: { type: ticketOption.title } });
 
-        // Create updated ticket embed with type information
+
         const ticketEmbed = new Discord.EmbedBuilder()
             .setColor(ticketOption.color)
             .setTitle(`${emoji} ${ticketOption.title}`)
@@ -110,7 +108,6 @@ export async function createTicketWithType(
                 iconURL: guild.iconURL() || undefined,
             });
 
-        // Update the menu message to show the selected type
         const menuMessages = await ticketChannel.messages.fetch({ limit: 10 });
         const menuMessage = menuMessages.find(
             (msg) => msg.embeds.length > 0 && msg.embeds[0].title === '🎫 Select Ticket Type'
@@ -135,11 +132,11 @@ export async function createTicketWithType(
                 content: `<@${user.id}>${staffRoleId ? ` | <@&${staffRoleId}>` : ''}`,
             });
 
-            // Remove all reactions
+
             await menuMessage.reactions.removeAll().catch(() => null);
         }
 
-        // Send the close button only (since the menu now has all the info)
+
         await ticketChannel.send({
             components: [
                 new Discord.ActionRowBuilder<Discord.ButtonBuilder>().addComponents(
@@ -152,7 +149,7 @@ export async function createTicketWithType(
             ],
         });
 
-        // Clean up menu data
+
         ticketMenuData.forEach((data, messageId) => {
             if (data.userId === user.id) {
                 ticketMenuData.delete(messageId);
@@ -169,7 +166,7 @@ export async function createTicketWithType(
                 ],
             });
         } catch (err) {
-            // User has DMs disabled
+
         }
     }
 }
@@ -210,7 +207,7 @@ async function handleOpenTicket(interaction: Discord.ButtonInteraction) {
             ephemeral: true,
         });
 
-    // Create ticket channel first
+
     const channelName = `ticket-${sanitizeTicketChannelName(interaction.user.username)}`;
 
     try {
@@ -234,14 +231,12 @@ async function handleOpenTicket(interaction: Discord.ButtonInteraction) {
                 .catch(() => null);
         }
 
-        // Create ticket in database
         const ticket = await Tickets.create({
             guild: interaction.guild.id,
             user: interaction.user.id,
             channel: ticketChannel.id,
         });
 
-        // Send initial message with menu in the ticket channel
         const menuEmbed = new Discord.EmbedBuilder()
             .setTitle('🎫 Select Ticket Type')
             .setDescription('Please choose one below for a moderator:')
@@ -253,7 +248,6 @@ async function handleOpenTicket(interaction: Discord.ButtonInteraction) {
                 iconURL: interaction.guild.iconURL() || undefined,
             });
 
-        // Add ticket options as fields
         Object.entries(TICKET_OPTIONS).forEach(([emoji, option]) => {
             menuEmbed.addFields({
                 name: `${emoji} ${option.title}`,
@@ -262,13 +256,12 @@ async function handleOpenTicket(interaction: Discord.ButtonInteraction) {
             });
         });
 
-        // Send menu message to the ticket channel
         const menuMessage = await ticketChannel.send({
             content: `<@${interaction.user.id}>${guild.tickets.role ? ` | <@&${guild.tickets.role}>` : ''}`,
             embeds: [menuEmbed],
         });
 
-        // Store menu data for reaction handling
+
         ticketMenuData.set(menuMessage.id, {
             guild: interaction.guild,
             channel: ticketChannel,
@@ -278,12 +271,12 @@ async function handleOpenTicket(interaction: Discord.ButtonInteraction) {
             ticketId: ticket._id,
         });
 
-        // Add all reaction emojis
+
         for (const emoji of Object.keys(TICKET_OPTIONS)) {
             await menuMessage.react(emoji).catch(() => null);
         }
 
-        // Notify user that ticket was created
+
         await interaction.reply({
             embeds: [EmbedGenerator.basicEmbed(`Ticket created, <#${ticketChannel.id}>`)],
             ephemeral: true,
@@ -296,7 +289,6 @@ async function handleOpenTicket(interaction: Discord.ButtonInteraction) {
 }
 
 async function handleTicketTypeSelect(interaction: Discord.StringSelectMenuInteraction) {
-    // This is for future implementation with select menus instead of reactions
     await interaction.reply({
         embeds: [EmbedGenerator.errorEmbed('Please use the emoji reactions instead.')],
         ephemeral: true,

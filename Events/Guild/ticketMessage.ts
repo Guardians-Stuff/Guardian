@@ -4,9 +4,7 @@ import Tickets from '../../Schemas/Tickets.ts';
 
 export default {
     name: 'messageCreate',
-    /**
-     * @param {Discord.Message} message
-     */
+
     async execute(message: Discord.Message) {
         if (
             !message.guild ||

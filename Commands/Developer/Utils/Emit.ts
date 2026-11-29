@@ -17,7 +17,7 @@ export default {
         .setDMPermission(false),
 
     execute(interaction: ChatInputCommandInteraction, client: Client): void {
-        // Check if user is a developer
+
         const developerIds = ['1447738202600505407'];
         if (!developerIds.includes(interaction.user.id)) {
             interaction.reply({

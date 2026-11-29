@@ -74,7 +74,6 @@ function generateActivityGraph(guild: Guild): string {
     const peakHour = activity.indexOf(maxActivity);
     const avgActivity = Math.floor(activity.reduce((a, b) => a + b, 0) / 24);
 
-    // Simple activity pattern with just 3 rows
     let pattern = '';
     for (let h = 2; h >= 0; h--) {
         const threshold = (maxActivity / 3) * h;
@@ -105,7 +104,6 @@ function generateGrowthChart(guild: Guild): string {
     ];
     const currentMonth = new Date().getMonth();
 
-    // Generate simplified growth data
     const memberGrowth = months
         .map((_, index) => {
             const monthOffset = (currentMonth - index + 12) % 12;
@@ -120,7 +118,6 @@ function generateGrowthChart(guild: Guild): string {
     const totalGrowth = lastValue - firstValue;
     const growthRate = firstValue > 0 ? ((totalGrowth / firstValue) * 100).toFixed(1) : '0.0';
 
-    // Ultra-simple growth visualization - just show last 6 months
     const recentMonths = memberGrowth.slice(-6);
     const recentLabels = months.slice(-6);
     const maxRecent = Math.max(...recentMonths);
@@ -151,7 +148,6 @@ function generatePieChart(
 }
 
 function calculateEngagementScore(guild: Guild): { score: number; grade: string; color: number } {
-    // Calculate engagement based on various factors
     const memberCount = guild.memberCount;
     const textChannels = guild.channels.cache.filter((c) => c.isTextBased()).size;
     const voiceChannels = guild.channels.cache.filter((c) => c.isVoiceBased()).size;
@@ -159,35 +155,34 @@ function calculateEngagementScore(guild: Guild): { score: number; grade: string;
     const emojis = guild.emojis.cache.size;
     const boosts = guild.premiumSubscriptionCount || 0;
 
-    // Weighted scoring system
     let score = 0;
-    score += Math.min(memberCount / 100, 50); // Max 50 points for members
-    score += Math.min(textChannels / 10, 15); // Max 15 points for channels
-    score += Math.min(voiceChannels / 5, 10); // Max 10 points for voice channels
-    score += Math.min(roles / 20, 10); // Max 10 points for roles
-    score += Math.min(emojis / 50, 5); // Max 5 points for emojis
-    score += Math.min((boosts / 14) * 10, 10); // Max 10 points for boosts
+    score += Math.min(memberCount / 100, 50);
+    score += Math.min(textChannels / 10, 15);
+    score += Math.min(voiceChannels / 5, 10);
+    score += Math.min(roles / 20, 10);
+    score += Math.min(emojis / 50, 5);
+    score += Math.min((boosts / 14) * 10, 10);
 
     const roundedScore = Math.round(score);
 
     let grade = 'F';
-    let color = 0xff0000; // Red
+    let color = 0xff0000;
 
     if (roundedScore >= 90) {
         grade = 'S+';
-        color = 0xffd700; // Gold
+        color = 0xffd700;
     } else if (roundedScore >= 80) {
         grade = 'A';
-        color = 0x00ff00; // Green
+        color = 0x00ff00;
     } else if (roundedScore >= 70) {
         grade = 'B';
-        color = 0x00bfff; // Blue
+        color = 0x00bfff;
     } else if (roundedScore >= 60) {
         grade = 'C';
-        color = 0xffa500; // Orange
+        color = 0xffa500;
     } else if (roundedScore >= 50) {
         grade = 'D';
-        color = 0xff6347; // Tomato
+        color = 0xff6347;
     }
 
     return { score: roundedScore, grade, color };
@@ -204,10 +199,8 @@ export default {
 
         const guild = interaction.guild;
 
-        // Defer reply since analytics calculation might take time
         await interaction.deferReply();
 
-        // Calculate analytics data
         const totalMembers = guild.memberCount;
         const onlineMembers = guild.members.cache.filter(
             (m) => m.presence?.status === 'online'
@@ -235,10 +228,8 @@ export default {
         const boosts = guild.premiumSubscriptionCount || 0;
         const serverAge = Math.floor((Date.now() - guild.createdTimestamp) / (1000 * 60 * 60 * 24));
 
-        // Generate engagement score
         const engagement = calculateEngagementScore(guild);
 
-        // Create visual graphs
         const memberStatusGraph = generateBarGraph(
             [
                 { label: '🟢 Online', value: onlineMembers, color: 'green' },
@@ -272,7 +263,6 @@ export default {
         const activityGraph = generateActivityGraph(guild);
         const growthChart = generateGrowthChart(guild);
 
-        // Create role distribution pie chart
         const regularMembers = totalMembers - adminRoles - moderatorRoles;
         const rolePieChart = generatePieChart(
             [
@@ -283,7 +273,6 @@ export default {
             '🎭 Role Distribution'
         );
 
-        // Create main analytics embed
         const analyticsEmbed = new EmbedBuilder()
             .setTitle(`📊 ${guild.name} Server Analytics`)
             .setDescription(
@@ -324,7 +313,6 @@ export default {
             })
             .setTimestamp();
 
-        // Create second embed for graphs
         const graphsEmbed = new EmbedBuilder()
             .setTitle('📈 Visual Analytics Dashboard')
             .setColor(engagement.color)

@@ -11,11 +11,7 @@ function escapeHtml(unsafe: string | undefined | null): string {
         .replace(/\n/g, '<br/>');
 }
 
-/**
- * @param {Discord.Collection<string, Discord.Message> | Discord.Message[]} messages
- * @param {Discord.TextChannel | Discord.ThreadChannel | Discord.VoiceChannel | Discord.StageChannel | Discord.DMChannel} channel
- * @returns {Promise<Discord.AttachmentBuilder>}
- */
+
 export async function generateTranscript(
     messages: Discord.Collection<string, Discord.Message> | Discord.Message[],
     channel:
@@ -79,7 +75,6 @@ export async function generateTranscript(
         });
         return attachment;
     } catch (localErr) {
-        // Local generator failed — surface the original error.
         throw localErr;
     }
 }

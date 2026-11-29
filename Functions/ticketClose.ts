@@ -5,12 +5,7 @@ import Tickets, { ITicket } from '../Schemas/Tickets.ts';
 const baseUrl = () =>
     process.env.LIVE === 'true' ? 'https://guardianbot.space' : 'http://localhost:3001';
 
-/**
- * Build a plain-text transcript from stored ticket messages.
- * @param {ITicket} ticket - Ticket document with messages array
- * @param {Discord.Client} client - Bot client to resolve user tags
- * @returns {Promise<string>}
- */
+
 export async function buildTranscriptText(
     ticket: ITicket,
     client: Discord.Client
@@ -28,15 +23,7 @@ export async function buildTranscriptText(
     return lines.join('\n');
 }
 
-/**
- * Close a ticket channel: update DB, notify participants (with optional transcript), delete channel.
- * @param {Discord.Client} client
- * @param {Discord.Guild} guild
- * @param {Discord.TextChannel | Discord.ThreadChannel} channel - The ticket channel to close (will be deleted)
- * @param {ITicket} ticket - Ticket document
- * @param {string} closedByUserId - User ID of who closed the ticket
- * @param {string} [logChannelId] - Optional channel ID to post transcript to (e.g. tickets.logChannel)
- */
+
 export async function closeTicketChannel(
     client: Discord.Client,
     guild: Discord.Guild,

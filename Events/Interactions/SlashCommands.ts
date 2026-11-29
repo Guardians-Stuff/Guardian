@@ -17,10 +17,7 @@ function requiresPremium(interaction: ChatInputCommandInteraction): boolean {
 
 export default {
     name: 'interactionCreate',
-    /**
-     * @param {ChatInputCommandInteraction} interaction
-     * @param {Client} client
-     */
+
     async execute(interaction: ChatInputCommandInteraction, client: any) {
         if (!interaction.isChatInputCommand()) return;
 
@@ -31,7 +28,6 @@ export default {
             return;
         }
 
-        // Fetch user and guild data
         let dbUser = null;
         let dbGuild = null;
         let guildFetchFailed = false;
@@ -80,12 +76,10 @@ export default {
                 return;
             }
 
-            // Handle subcommands vs regular commands
             const subcommandGroup = interaction.options.getSubcommandGroup(false);
             const subcommand = interaction.options.getSubcommand(false);
 
             if (subcommandGroup !== null || subcommand !== null) {
-                // This has subcommands (either group or individual)
                 const subcommandFullName = subcommandGroup
                     ? `${interaction.commandName}.${subcommandGroup}.${subcommand}`
                     : `${interaction.commandName}.${subcommand}`;
@@ -109,7 +103,6 @@ export default {
                     }
                 }
             } else {
-                // This is a regular command (no subcommands)
                 await command.execute(interaction, client, dbGuild?.document, dbUser?.document);
             }
         } catch (error) {

@@ -17,13 +17,10 @@
         "includes": [
             "**",
             "!**/node_modules/",
-            "!**/*.min.*",
-            "!**/*.bundle.*",
+            "!***.bundle.*",
             "!**/._*",
-            "!**/*bootstrap*",
-            "!**/*bootstrap*",
-            "!**/*vendor*",
-            "!**/*.md",
+            "!***bootstrap*",
+            "!***.md",
             "!**/*.txt"
         ]
     },

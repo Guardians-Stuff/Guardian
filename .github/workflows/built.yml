@@ -1,18 +1,21 @@
-name: Build
-run-name: ${{ github.actor }} is testing out GitHub Actions 🚀
-on: [push]
+name: Node.js compatibility
+on: [push, pull_request]
 jobs:
-    Explore-GitHub-Actions:
+    test:
         runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                node-version: [18, 24, 26]
         steps:
-            - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
-            - run: echo "🐧 This job is now running on a ${{ runner.os }} server hosted by GitHub!"
-            - run: echo "🔎 The name of your branch is ${{ github.ref }} and your repository is ${{ github.repository }}."
             - name: Check out repository code
-              uses: actions/checkout@v3
-            - run: echo "💡 The ${{ github.repository }} repository has been cloned to the runner."
-            - run: echo "🖥️ The workflow is now ready to test your code on the runner."
-            - name: List files in repository
-              run: |
-                  ls ${{ github.workspace }}
-            - run: echo "🍏 This job's status is ${{ job.status }}."
+              uses: actions/checkout@v4
+            - name: Set up Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ matrix.node-version }}
+                  cache: npm
+            - name: Install dependencies
+              run: npm ci
+            - name: Smoke-test TypeScript runtime
+              run: node ./node_modules/tsx/dist/cli.mjs --eval "import('./Functions/pickUnique.ts').then(({ pickUnique }) => { if (pickUnique([1], 1)[0] !== 1) process.exit(1); })"

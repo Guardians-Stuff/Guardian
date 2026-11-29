@@ -3,13 +3,7 @@ import Guilds from '../Schemas/Guilds.ts';
 import EmbedGenerator from '../Functions/embedGenerator.ts';
 import { getRecentJoiners } from '../Functions/antiRaidTracking.ts';
 
-/**
- * Broadcasts a raid alert to all guilds with global logging channels enabled
- * @param {Discord.Guild} raidedGuild - The guild that experienced the raid
- * @param {Discord.Client} client - The bot client
- * @param {any} raidData - Information about the raid
- * @param {any[]} raiders - Array of raider user IDs
- */
+
 export async function broadcastRaidAlert(
     raidedGuild: Discord.Guild,
     client: Discord.Client,
@@ -17,13 +11,13 @@ export async function broadcastRaidAlert(
     raiders: any[]
 ): Promise<void> {
     try {
-        // For test mode, get ALL guilds with global logging channels (ignore anti-raid requirement)
+
         const guildsWithGlobalLogging = await Guilds.find({
             'logs.enabled': true,
             'logs.global': { $exists: true, $ne: null },
         });
 
-        // For real raids, require anti-raid to be enabled
+
         const eligibleGuilds = raidData.isTest
             ? guildsWithGlobalLogging
             : guildsWithGlobalLogging.filter((guild) => guild.antiraid?.enabled);
@@ -39,7 +33,6 @@ export async function broadcastRaidAlert(
             `📡 Broadcasting ${raidData.isTest ? 'TEST' : 'REAL'} raid alert to ${eligibleGuilds.length} guilds`
         );
 
-        // Create the raid alert embed
         const raidEmbed = new Discord.EmbedBuilder()
             .setColor(raidData.isTest ? 'Orange' : 'Red')
             .setTitle(
@@ -93,7 +86,6 @@ export async function broadcastRaidAlert(
             })
             .setTimestamp();
 
-        // Add raider intelligence (limit to first 10 to avoid embed size limits)
         if (raiders.length > 0) {
             const raiderList = raiders
                 .slice(0, 10)
@@ -116,7 +108,6 @@ export async function broadcastRaidAlert(
             }
         }
 
-        // Create tactical action buttons
         const actionRow = new Discord.ActionRowBuilder<Discord.ButtonBuilder>().addComponents(
             new Discord.ButtonBuilder()
                 .setCustomId(`raid_ban_${raidedGuild.id}`)
@@ -138,13 +129,11 @@ export async function broadcastRaidAlert(
                 .setEmoji('✅')
         );
 
-        // Send to all eligible guilds
         const sentGuilds: string[] = [];
         const skippedGuilds: any[] = [];
 
         for (const guildDoc of eligibleGuilds) {
             try {
-                // Skip the raided guild itself for real alerts, but allow it for test mode
                 if (guildDoc.guild === raidedGuild.id && !raidData.isTest) {
                     skippedGuilds.push({
                         name: raidedGuild.name,
@@ -171,7 +160,6 @@ export async function broadcastRaidAlert(
                     continue;
                 }
 
-                // Check if bot has permission to send messages
                 if (
                     !client.user ||
                     !(globalChannel as Discord.TextChannel)
@@ -218,11 +206,7 @@ export async function broadcastRaidAlert(
     }
 }
 
-/**
- * Handles button interactions for raid alerts
- * @param {Discord.ButtonInteraction} interaction - The button interaction
- * @param {Discord.Client} client - The bot client
- */
+
 export async function handleRaidButtonInteraction(
     interaction: Discord.ButtonInteraction,
     client: Discord.Client
@@ -236,7 +220,6 @@ export async function handleRaidButtonInteraction(
     try {
         const [, action, raidedGuildId] = customId.split('_');
 
-        // Get the raided guild information
         const raidedGuildDoc = await Guilds.findOne({ guild: raidedGuildId });
         if (!raidedGuildDoc) {
             await interaction.editReply({
@@ -274,9 +257,7 @@ export async function handleRaidButtonInteraction(
     }
 }
 
-/**
- * Handles banning raiders from the user's guild
- */
+
 async function handleBanRaiders(
     interaction: Discord.ButtonInteraction,
     _client: Discord.Client,
@@ -284,8 +265,7 @@ async function handleBanRaiders(
     _raidedGuildDoc: any
 ): Promise<void> {
     try {
-        // Get recent joiners from the raided guild (last 5 minutes)
-        const recentJoiners = getRecentJoiners(raidedGuild.id, 300000); // 5 minutes
+        const recentJoiners = getRecentJoiners(raidedGuild.id, 300000);
 
         if (recentJoiners.length === 0) {
             await interaction.editReply({
@@ -294,7 +274,6 @@ async function handleBanRaiders(
             return;
         }
 
-        // Get the user's guild
         const userGuild = interaction.guild;
         if (!userGuild) return;
 
@@ -310,7 +289,6 @@ async function handleBanRaiders(
                     continue;
                 }
 
-                // Don't ban if they're the server owner or have moderation permissions
                 if (
                     member.id === userGuild.ownerId ||
                     member.permissions.has(Discord.PermissionFlagsBits.ManageGuild) ||
@@ -350,9 +328,7 @@ async function handleBanRaiders(
     }
 }
 
-/**
- * Shows detailed information about the raid
- */
+
 async function handleRaidInfo(
     interaction: Discord.ButtonInteraction,
     client: Discord.Client,

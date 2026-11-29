@@ -23,7 +23,7 @@ export default {
 
         await Guilds.updateOne({ guild: interaction.guild.id }, { $set: { setup: newStatus } });
 
-        // Update the cached document as well
+
         if (dbGuild.document) {
             dbGuild.document.setup = newStatus;
         }

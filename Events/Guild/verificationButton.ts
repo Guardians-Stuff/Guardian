@@ -1,5 +1,5 @@
 import Discord from 'discord.js';
-// @ts-ignore
+
 import Captcha from 'captcha-generator-alphanumeric';
 import EmbedGenerator from '../../Functions/embedGenerator.ts';
 import { GuildsManager } from '../../Classes/GuildsManager.ts';
@@ -7,13 +7,11 @@ import { UsersManager } from '../../Classes/UsersManager.ts';
 
 export default {
     name: 'interactionCreate',
-    /**
-     * @param {Discord.Interaction} interaction
-     */
+
     async execute(interaction: Discord.Interaction) {
         if (!interaction.guild) return;
 
-        // Handle verification button click
+
         if (interaction.isButton() && interaction.customId === 'verification') {
             const guild = await GuildsManager.fetch(interaction.guild.id);
             if (!guild.verification.enabled)
@@ -36,7 +34,7 @@ export default {
                     ephemeral: true,
                 });
 
-            // Handle button version
+
             if (guild.verification.version === 'button') {
                 try {
                     await member.roles.remove(
@@ -61,10 +59,10 @@ export default {
                 }
             }
 
-            // Handle captcha version
+
             if (guild.verification.version === 'captcha') {
                 const dbUser = await UsersManager.fetch(interaction.user.id, interaction.guild.id);
-                // @ts-ignore
+
                 const generatedCaptcha = new Captcha.default();
                 dbUser.captcha = generatedCaptcha.value;
 
@@ -102,7 +100,7 @@ export default {
             });
         }
 
-        // Handle captcha input button click
+
         if (interaction.isButton() && interaction.customId === 'verification_captcha_input') {
             const guild = await GuildsManager.fetch(interaction.guild.id);
             if (!guild.verification.enabled || guild.verification.version !== 'captcha')
@@ -133,7 +131,7 @@ export default {
             return interaction.showModal(modal);
         }
 
-        // Handle captcha modal submission
+
         if (interaction.isModalSubmit() && interaction.customId === 'verification_captcha_modal') {
             const guild = await GuildsManager.fetch(interaction.guild.id);
             if (!guild.verification.enabled || guild.verification.version !== 'captcha')
@@ -178,7 +176,7 @@ export default {
                             .catch(() => null);
                     }
 
-                    dbUser.captcha = null; // Clear captcha after successful verification
+                    dbUser.captcha = null;
 
                     return interaction.reply({
                         embeds: [EmbedGenerator.basicEmbed('Verification completed.')],

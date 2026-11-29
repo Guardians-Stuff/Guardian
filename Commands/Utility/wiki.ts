@@ -1,4 +1,4 @@
-import { SlashCommandBuilder, ChatInputCommandInteraction, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } from 'discord.js';
+﻿import { SlashCommandBuilder, ChatInputCommandInteraction, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } from 'discord.js';
 import axios from 'axios';
 
 export default {
@@ -132,7 +132,7 @@ export default {
                     });
                     
                     const moreResults = moreResponse.data.query.search;
-                    const otherResults = moreResults.slice(1, 6); // Show next 5 results
+                    const otherResults = moreResults.slice(1, 6);
                     
                     if (otherResults.length > 0) {
                         const moreEmbed = new EmbedBuilder()

@@ -13,13 +13,13 @@ export default {
     name: 'guildCreate',
     async execute(guild: Guild, client: Client<true>) {
         try {
-            // Update guild name in database
+
             await GuildsModel.updateOne(
                 { guild: guild.id },
-                { 
-                    $set: { 
-                        guildName: guild.name 
-                    } 
+                {
+                    $set: {
+                        guildName: guild.name
+                    }
                 },
                 { upsert: true }
             ).catch((error) => {
@@ -36,7 +36,7 @@ export default {
             const memberCount = guild.memberCount;
             const createdAt = moment(guild.createdAt).format('MMMM Do YYYY, h:mm:ss a');
             const features = guild.features.length > 0 ? guild.features.join(', ') : 'None';
-            
+
             const members = await guild.members.fetch().catch(() => null);
             const botCount = members?.filter((member: any) => member.user.bot).size || 0;
             const humanCount = memberCount - botCount;
@@ -79,14 +79,14 @@ export default {
                         inline: true
                     }
                 )
-                .setFooter({ 
+                .setFooter({
                     text: `Total Servers: ${client.guilds.cache.size} • Guardian Bot`,
                     iconURL: client.user?.displayAvatarURL({ size: 64 }) || undefined
                 })
                 .setTimestamp();
 
             await logChannel.send({ embeds: [embed] });
-            
+
             console.log(`✅ Joined new server: ${guild.name} (${guild.id})`);
         } catch (error) {
             console.error('Error in guildCreate event:', error);

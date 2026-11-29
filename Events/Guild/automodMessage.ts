@@ -9,7 +9,7 @@ const ZALGO_REGEX = /[\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20
 const INVITE_REGEX =
     /(?:https?:\/\/)?(?:www\.)?(?:discord\.(?:gg|io|me|li|com|invite)|discordapp\.com\/invite)\/([\w-]{2,255})/i;
 
-// Simple in-memory spam tracking
+
 const messageTracker = new Map<string, number[]>();
 const duplicateTracker = new Map<string, Map<string, number[]>>();
 
@@ -91,23 +91,22 @@ function containsMentionSpam(
 
     let mentionCount = 0;
 
-    // Count user mentions
     if (message.mentions && message.mentions.users) {
         mentionCount += message.mentions.users.size;
     }
 
-    // Count role mentions
+
     if (message.mentions && message.mentions.roles) {
         mentionCount += message.mentions.roles.size;
     }
 
-    // Check @everyone and @here if enabled
+
     if (checkEveryone) {
         if (
             message.content &&
             (message.content.includes('@everyone') || message.content.includes('@here'))
         ) {
-            mentionCount += 1; // Count as one mention each
+            mentionCount += 1;
         }
     }
 
@@ -124,11 +123,9 @@ function isSpamming(userId: string, guildId: string, maxMessages = 5, timeframe 
 
     const messages = messageTracker.get(key)!;
 
-    // Clean old messages
     const validMessages = messages.filter((timestamp) => now - timestamp < timeframe);
     messageTracker.set(key, validMessages);
 
-    // Add current message
     validMessages.push(now);
 
     return validMessages.length > maxMessages;
@@ -149,7 +146,6 @@ function isDuplicateSpam(
 
     const userDuplicates = duplicateTracker.get(key)!;
 
-    // Clean old entries (older than 30 seconds)
     for (const [text, timestamps] of userDuplicates.entries()) {
         const validTimestamps = timestamps.filter((timestamp) => now - timestamp < 30000);
         if (validTimestamps.length === 0) {
@@ -159,7 +155,7 @@ function isDuplicateSpam(
         }
     }
 
-    // Add current message
+
     if (!userDuplicates.has(content)) {
         userDuplicates.set(content, []);
     }
