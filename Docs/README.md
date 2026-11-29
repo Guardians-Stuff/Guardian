@@ -462,7 +462,7 @@ This project is licensed under the Apache 2.0 License - see the [LICENSE](./LICE
 
 - **GitHub Repository:** [Guardians-Stuff/Guardian](https://github.com/Guardians-Stuff/Guardian)
 
-- **Invite Bot:** [Invite Guardian to your server](https://discord.com/oauth2/authorize?client_id=1469385720270426358&scope=bot)
+- **Invite Bot:** [Invite Guardian to your server](https://discord.com/oauth2/authorize?client_id=1553899901073752144&permissions=1099944029399&integration_type=0&scope=bot%20applications.commands)
 
 
 
