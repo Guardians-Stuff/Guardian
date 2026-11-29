@@ -17,7 +17,8 @@ export default {
 
     async execute(interaction: ChatInputCommandInteraction, client: any) {
 
-        if (interaction.user.id !== '1447738202600505407') {
+        const developerId = process.env['DEV_ID'];
+        if (!developerId || interaction.user.id !== developerId) {
             return {
                 embeds: [
                     EmbedGenerator.errorEmbed('This command is only available to the developer.'),

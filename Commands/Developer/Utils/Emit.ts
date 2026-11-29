@@ -18,8 +18,8 @@ export default {
 
     execute(interaction: ChatInputCommandInteraction, client: Client): void {
 
-        const developerIds = ['1447738202600505407'];
-        if (!developerIds.includes(interaction.user.id)) {
+        const developerId = process.env['DEV_ID'];
+        if (!developerId || interaction.user.id !== developerId) {
             interaction.reply({
                 embeds: [EmbedGenerator.errorEmbed('❌ This command is restricted to developers only.')],
                 ephemeral: true

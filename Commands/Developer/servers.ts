@@ -24,8 +24,8 @@ export default {
 
     async execute(interaction: ChatInputCommandInteraction, client: Client) {
 
-        const developerIds = ['1447738202600505407'];
-        if (!developerIds.includes(interaction.user.id)) {
+        const developerId = process.env['DEV_ID'];
+        if (!developerId || interaction.user.id !== developerId) {
             await interaction.reply({
                 embeds: [EmbedGenerator.errorEmbed('❌ This command is restricted to developers only.')],
                 ephemeral: true
@@ -117,7 +117,7 @@ export default {
                         unique: true,
                     });
 
-                    const developer = await client.users.fetch('1447738202600505407');
+                    const developer = await client.users.fetch(developerId);
                     const devEmbed = new EmbedBuilder()
                         .setTitle('🔗 Server Join Request')
                         .setDescription(

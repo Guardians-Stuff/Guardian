@@ -21,8 +21,8 @@ export default {
 
         await interaction.deferReply({ ephemeral: true });
 
-        const DEVELOPER_ID = '1447738202600505407';
-        let isAuthorized = interaction.user.id === DEVELOPER_ID;
+        const developerId = process.env['DEV_ID'];
+        let isAuthorized = !!developerId && interaction.user.id === developerId;
 
         if (!isAuthorized) {
             try {
