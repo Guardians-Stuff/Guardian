@@ -9,7 +9,7 @@ import {
 import * as EmbedGenerator from '../../Functions/embedGenerator.ts';
 import { sendModLog } from '../../Functions/modLog.ts';
 
-import emojisConfig from '../../Config/emojis.json' assert { type: 'json' };
+import emojisConfig from '../../Config/emojis.json' with { type: 'json' };
 
 const emojis = emojisConfig.emojis;
 

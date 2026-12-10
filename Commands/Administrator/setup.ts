@@ -11,7 +11,7 @@ import Discord, {
 import EmbedGenerator from '../../Functions/embedGenerator.ts';
 import Guilds from '../../Schemas/Guilds.ts';
 import { GuildsManager } from '../../Classes/GuildsManager.ts';
-import emojisConfig from '../../Config/emojis.json' assert { type: 'json' };
+import emojisConfig from '../../Config/emojis.json' with { type: 'json' };
 
 const yesEmoji = emojisConfig.emojis['yes-no'].yes;
 const noEmoji = emojisConfig.emojis['yes-no'].no;

@@ -4,7 +4,7 @@ import { GuildsManager } from '../../Classes/GuildsManager.ts';
 import { sendModLog } from '../../Functions/modLog.ts';
 import Guilds from '../../Schemas/Guilds.ts';
 
-import emojisConfig from '../../Config/emojis.json' assert { type: 'json' };
+import emojisConfig from '../../Config/emojis.json' with { type: 'json' };
 
 const emojis = emojisConfig.emojis;
 

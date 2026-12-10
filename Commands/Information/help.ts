@@ -12,7 +12,7 @@ import Discord, {
 import EmbedGenerator from '../../Functions/embedGenerator.ts';
 import { translateText } from '../../Functions/translate.ts';
 
-import emojisConfig from '../../Config/emojis.json' assert { type: 'json' };
+import emojisConfig from '../../Config/emojis.json' with { type: 'json' };
 
 const emojis = emojisConfig.emojis;
 
